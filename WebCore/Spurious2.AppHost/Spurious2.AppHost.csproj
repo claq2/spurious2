@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/17.0.0">
+<Project Sdk="Microsoft.NET.Sdk">
 
 
   <PropertyGroup>
@@ -11,23 +11,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" />
     <PackageReference Include="Aspire.Hosting.Azure.AppContainers" />
     <PackageReference Include="Aspire.Hosting.Azure.Functions" />
     <PackageReference Include="Aspire.Hosting.Azure.Sql" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" />
     <PackageReference Include="Aspire.Hosting.JavaScript" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\..\Functions\Spurious2.Processors.Inventories\Spurious2.Processors.Inventories.csproj" />
-    <ProjectReference Include="..\..\Functions\Spurious2.Processors.Products\Spurious2.Processors.Products.csproj" />
-    <ProjectReference Include="..\..\Functions\Spurious2.Processors.Stores\Spurious2.Processors.Stores.csproj" />
-    <ProjectReference Include="..\..\Functions\Spurious2.Scraper\Spurious2.Scraper.csproj" />
-    <ProjectReference Include="..\..\Workers\Inventories\Inventories.csproj" />
-    <ProjectReference Include="..\..\Workers\Products\Products.csproj" />
-    <ProjectReference Include="..\..\Workers\Scraper\Scraper.csproj" />
-    <ProjectReference Include="..\..\Workers\Stores\Stores.csproj" />
-    <ProjectReference Include="..\Spurious2.MigrationService\Spurious2.MigrationService.csproj" />
-    <ProjectReference Include="..\Spurious2\Spurious2.csproj" />
   </ItemGroup>
 
 </Project>

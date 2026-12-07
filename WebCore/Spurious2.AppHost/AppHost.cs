@@ -49,7 +49,7 @@ if (builder.ExecutionContext.IsRunMode)
 var blobs = storage.AddBlobs("blobs");
 var queues = storage.AddQueues("queues");
 
-var migrations = builder.AddProject<Projects.Spurious2_MigrationService>("spurious2-migrationservice")
+var migrations = builder.AddDotnetProject("spurious2-migrationservice", "../Spurious2.MigrationService/Spurious2.MigrationService.csproj")
     .WithReference(db)
     .WaitFor(db);
 
@@ -58,7 +58,7 @@ var devFrontend = builder.AddJavaScriptApp("spurious2-vite", "../Spurious2/spuri
     .WithContainerFilesSource("./wwwroot/client")
     ;
 
-var webApp = builder.AddProject<Projects.Spurious2>("spurious2-webapp")
+var webApp = builder.AddDotnetProject("spurious2-webapp", "../Spurious2/Spurious2.csproj")
     .WithReference(db)
     .WaitFor(db)
     .WaitForCompletion(migrations)
@@ -85,7 +85,7 @@ if (builder.Environment.IsDevelopment() && launchProfile == "https")
     devFrontend.RunWithHttpsDevCertificate("HTTPS_CERT_FILE", "HTTPS_CERT_KEY_FILE");
 }
 
-var scraper = builder.AddProject<Projects.Scraper>("scraper")
+var scraper = builder.AddDotnetProject("scraper", "../../Workers/Scraper/Scraper.csproj")
     .WithReference(db)
     .WithReference(blobs)
     .WithReference(queues)
@@ -107,7 +107,7 @@ else
     });
 }
 
-var productsBuilder = builder.AddProject<Projects.Products>("products")
+var productsBuilder = builder.AddDotnetProject("products", "../../Workers/Products/Products.csproj")
     .WithReference(db)
     .WithReference(blobs)
     .WithReference(queues)
@@ -154,7 +154,7 @@ if (builder.Environment.IsDevelopment())
     productsBuilder.WithReplicas(3);
 }
 
-var inventoriesBuilder = builder.AddProject<Projects.Inventories>("inventories")
+var inventoriesBuilder = builder.AddDotnetProject("inventories", "../../Workers/Inventories/Inventories.csproj")
     .WithReference(db)
     .WithReference(blobs)
     .WithReference(queues)
@@ -201,7 +201,7 @@ inventoriesBuilder.PublishAsAzureContainerAppJob((infra, j) =>
     });
 });
 
-var storesBuilder = builder.AddProject<Projects.Stores>("stores")
+var storesBuilder = builder.AddDotnetProject("stores", "../../Workers/Stores/Stores.csproj")
     .WithReference(db)
     .WithReference(blobs)
     .WithReference(queues)
