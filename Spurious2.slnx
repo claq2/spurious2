@@ -23,6 +23,7 @@
     <Project Path="WebCore/Spurious2.Core2/Spurious2.Core2.csproj" />
     <Project Path="WebCore/Spurious2.Infrastructure/Spurious2.Infrastructure.csproj" />
     <Project Path="WebCore/Spurious2.MigrationService/Spurious2.MigrationService.csproj" />
+    <Project Path="WebCore/Spurious2.PlaywrightTests/Spurious2.PlaywrightTests.csproj" Id="5536f74c-6056-4d3b-bcf0-b7e92be75d4c" />
     <Project Path="WebCore/Spurious2.ServiceDefaults/Spurious2.ServiceDefaults.csproj" />
     <Project Path="WebCore/Spurious2.UnitTests/Spurious2.UnitTests.csproj" />
     <Project Path="WebCore/Spurious2/Spurious2.csproj" />
