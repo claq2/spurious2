@@ -21,7 +21,7 @@ public class Tests
         await _app.StartAsync().ConfigureAwait(false);
 
         // 2. Get the dynamic URL for your web resource
-        WebUrl = _app.GetEndpoint("webfrontend", "https").ToString();
+        WebUrl = _app.GetEndpoint("spurious2-webapp", "https").ToString();
 
         // 3. Launch Playwright
         _playwright = await Playwright.CreateAsync().ConfigureAwait(false);
